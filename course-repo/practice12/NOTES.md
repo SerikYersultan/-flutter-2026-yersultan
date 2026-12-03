@@ -1,0 +1,20 @@
+# Практика 12 — Survive a Restart
+
+## Практика 12 · пакеты
+
+Данные pub.dev и общих репозиториев на 24 ноября 2026 года.
+
+- `shared_preferences 2.5.6` — проверенный издатель flutter.dev · 2026-10 · Web, Android, iOS, Windows, Linux, macOS · 160/160 · в репозитории 321 открытых issues/PR и свежий коммит 2026-11-24 · flutter, shared_preferences_android, shared_preferences_foundation, shared_preferences_linux, shared_preferences_platform_interface, shared_preferences_web, shared_preferences_windows · лицензия BSD-3-Clause. [pub.dev](https://pub.dev/packages/shared_preferences)
+- `flutter_secure_storage 11.2.0` — проверенный издатель steenbakker.dev · 2026-09 · Web, Android, iOS, Windows, Linux, macOS · 160/160 · в репозитории 26 открытых issues/PR и свежий коммит 2026-11-01 · flutter, flutter_secure_storage_darwin, flutter_secure_storage_linux, flutter_secure_storage_platform_interface, flutter_secure_storage_web, flutter_secure_storage_windows, meta · лицензия BSD-3-Clause. [pub.dev](https://pub.dev/packages/flutter_secure_storage)
+- `path_provider 2.1.6` — проверенный издатель flutter.dev · 2026-06 · Android, iOS, Windows, Linux, macOS · 160/160 · в репозитории 321 открытых issues/PR и свежий коммит 2026-11-24 · flutter, path_provider_linux, path_provider_android, path_provider_windows, path_provider_foundation, path_provider_platform_interface · лицензия BSD-3-Clause. [pub.dev](https://pub.dev/packages/path_provider)
+- `image_picker 1.2.4` — проверенный издатель flutter.dev · 2026-10 · Web, Android, iOS, Windows, Linux, macOS · 160/160 · в репозитории 321 открытых issues/PR и свежий коммит 2026-11-24 · flutter, image_picker_android, image_picker_for_web, image_picker_ios, image_picker_linux, image_picker_macos, image_picker_platform_interface, image_picker_windows · лицензия BSD-3-Clause. [pub.dev](https://pub.dev/packages/image_picker)
+- `permission_handler 13.0.2` — проверенный издатель baseflow.com · 2026-09 · Web, Android, iOS, Windows · 160/160 · в репозитории 158 открытых issues/PR и свежий коммит 2026-11-06 · flutter, meta, permission_handler_android, permission_handler_apple, permission_handler_html, permission_handler_windows, permission_handler_platform_interface · лицензия MIT. [pub.dev](https://pub.dev/packages/permission_handler)
+- `url_launcher 6.3.3` — проверенный издатель flutter.dev · 2026-10 · Web, Android, iOS, Windows, Linux, macOS · 160/160 · в репозитории 321 открытых issues/PR и свежий коммит 2026-11-24 · flutter, url_launcher_android, url_launcher_ios, url_launcher_linux, url_launcher_macos, url_launcher_platform_interface, url_launcher_web, url_launcher_windows · лицензия BSD-3-Clause. [pub.dev](https://pub.dev/packages/url_launcher)
+
+В `pubspec.lock` разрешился `http 1.6.0`. Диапазон `^1.2.0` принимает версии от 1.2.0 включительно до 2.0.0 исключительно. При фиксированном `1.2.0` Pub выбирает только эту версию. Lock-файл приложения фиксирует точное дерево зависимостей для воспроизводимых сборок. `flutter pub outdated` показывает доступный `vector_math 2.4.4`. Для упражнения сохранено уже проверенное разрешение `2.4.3` из lock-файла.
+
+Проверка точного пина `http: 1.2.0` во временной копии завершилась ошибкой разрешения зависимостей. `permission_handler_html` требует `web >=0.5.1`, а `http 1.2.0` требует `web <0.5.0`. В рабочем проекте сохранён caret и проверенный lock-файл.
+
+Настройки можно хранить в preferences. На Android старый SharedPreferences пишет обычный XML, а SharedPreferencesAsync по умолчанию использует DataStore. На iOS данные preferences попадают в UserDefaults. Токен из таких файлов может стать доступен через резервную копию или доступ к файлам устройства. Keychain на iOS может сохранить запись после удаления приложения. На Android изменение или удаление блокировки экрана может сделать ключ, привязанный к аутентификации, недействительным.
+
+На iOS одного отказа в доступе к камере достаточно, чтобы следующий запрос зависел от настроек приложения. У Photos есть состояние Limited, при котором доступны только выбранные фотографии.
